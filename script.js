@@ -81,23 +81,48 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('scroll', handleScrollEffects);
     // Ejecutar una vez al cargar por si la página se recarga en medio del sitio
     handleScrollEffects();
+
     // --- 4. INTERACTIVIDAD DE LA FOTO PREMIUM (LIGHTBOX / MODAL) ---
     const profileTrigger = document.getElementById('profileImageTrigger');
     const lightbox = document.getElementById('imageLightbox');
     const lightboxClose = document.getElementById('lightboxClose');
+    let lightboxOpenedViaHistory = false;
 
     if (profileTrigger && lightbox && lightboxClose) {
-        // Abrir ventana flotante al hacer clic en la imagen
-        profileTrigger.addEventListener('click', () => {
+        const hideLightboxVisual = () => {
+            lightbox.classList.remove('show');
+            document.body.style.overflow = '';
+        };
+
+        const openLightboxView = () => {
+            if (lightbox.classList.contains('show')) return;
             lightbox.classList.add('show');
             document.body.style.overflow = 'hidden'; // Bloquea el scroll del fondo
-        });
 
-        // Función reutilizable para cerrar la ventana
-        const closeLightboxView = () => {
-            lightbox.classList.remove('show');
-            document.body.style.overflow = ''; // Restaura el scroll del fondo
+            // Registra un estado en el historial para que el botón "Atrás" cierre la foto
+            try {
+                history.pushState({ lightboxOpen: true }, '', window.location.href);
+                lightboxOpenedViaHistory = true;
+            } catch (e) {
+                lightboxOpenedViaHistory = false;
+            }
         };
+
+        // Función reutilizable para cerrar la ventana (con 'X', fondo o 'Escape')
+        const closeLightboxView = () => {
+            if (!lightbox.classList.contains('show')) return;
+
+            if (lightboxOpenedViaHistory && window.history.state && window.history.state.lightboxOpen) {
+                lightboxOpenedViaHistory = false;
+                window.history.back();
+            } else {
+                lightboxOpenedViaHistory = false;
+                hideLightboxVisual();
+            }
+        };
+
+        // Abrir ventana flotante al hacer clic en la imagen
+        profileTrigger.addEventListener('click', openLightboxView);
 
         // Cerrar al presionar la 'X'
         lightboxClose.addEventListener('click', closeLightboxView);
@@ -106,6 +131,14 @@ document.addEventListener('DOMContentLoaded', () => {
         lightbox.addEventListener('click', (event) => {
             if (event.target === lightbox) {
                 closeLightboxView();
+            }
+        });
+
+        // Cerrar al usar la flecha / gesto de ir hacia atrás del teléfono o navegador
+        window.addEventListener('popstate', () => {
+            if (lightbox.classList.contains('show')) {
+                lightboxOpenedViaHistory = false;
+                hideLightboxVisual();
             }
         });
 
@@ -145,8 +178,8 @@ document.addEventListener('DOMContentLoaded', () => {
             const intro = "Hola, Dr. Gondres. Deseo agendar una consulta pediátrica privada a través de su sitio web:";
             const body = `\n\n• *Tutor:* ${parentName}\n• *Paciente:* ${patientName}\n• *Edad:* ${patientAge}\n• *Contacto:* ${phoneContact}\n• *Motivo:* ${reasonText}\n• *Notas:* ${extraMessage || 'Ninguna'}`;
             
-            // Creación del enlace seguro directo a su número
-            const whatsappBaseUrl = "https://wa.me/529981879456";
+            // Creación del enlace seguro directo a su número actualizado
+            const whatsappBaseUrl = "https://wa.me/529984144170";
             const fullWhatsappUrl = `${whatsappBaseUrl}?text=${encodeURIComponent(intro + body)}`;
 
             // Retraso controlado para simular un proceso de carga premium y abrir la aplicación
@@ -163,6 +196,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
 }); // Cierre definitivo del DOMContentLoaded principal de la primera mitad
+
 /* ==========================================================================
    AJUSTE DE MENÚ MÓVIL: CERRAR AL TOCAR "AGENDAR CITA"
    ========================================================================== */
