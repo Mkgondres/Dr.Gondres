@@ -243,8 +243,8 @@ a {
     margin: 0 auto;
     padding: 0 25px;
     display: grid;
-    grid-template-columns: 1.2fr 0.8fr;
-    gap: 60px;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 50px;
     align-items: center;
 }
 
@@ -287,17 +287,21 @@ a {
 .hero-image-wrapper {
     position: relative;
     justify-self: center;
+    width: 100%;
+    max-width: 520px;
 }
 
+/* En ordenador (pantallas mayores a 768px): formato original sin recorte */
 .image-frame {
     position: relative;
-    width: 360px;
-    height: 450px;
+    width: 100%;
+    height: auto;
     border-radius: 24px;
     overflow: hidden;
     box-shadow: var(--shadow-floating);
     cursor: pointer;
-    background-color: var(--primary);
+    background-color: var(--bg-white);
+    line-height: 0;
 }
 
 /* Capa oro decorativa trasera */
@@ -319,15 +323,16 @@ a {
 }
 
 .hero-img {
+    display: block;
     width: 100%;
-    height: 100%;
-    object-fit: cover;
+    height: auto;
+    object-fit: contain;
     transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* Efecto hover sobre la imagen */
 .image-frame:hover .hero-img {
-    transform: scale(1.06);
+    transform: scale(1.03);
 }
 
 /* Capa interactiva de lupa/zoom */
@@ -365,11 +370,11 @@ a {
     transform: scale(1);
 }
 
-/* Insignia Flotante Premium (+30 años) */
+/* Insignia Flotante Premium (+35 años) */
 .floating-badge {
     position: absolute;
-    bottom: 30px;
-    left: -40px;
+    bottom: 25px;
+    left: -30px;
     background-color: var(--bg-white);
     padding: 18px 25px;
     border-radius: 18px;
@@ -379,6 +384,7 @@ a {
     gap: 15px;
     border-left: 5px solid var(--accent);
     animation: floatAnim 4s ease-in-out infinite; /* Animación de flotado continuo */
+    z-index: 2;
 }
 
 .badge-years {
@@ -403,6 +409,7 @@ a {
     50% { transform: translateY(-10px); }
     100% { transform: translateY(0px); }
 }
+
 /* ==========================================================================
    DR. GONDRES - SITIO WEB PREMIUM (PARTE 2 DE 2)
    Contiene: Trayectoria, Filosofía, Servicios, Formulario, Lightbox y Responsivo
@@ -437,22 +444,72 @@ a {
 }
 .about-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1.15fr 0.85fr;
     gap: 60px;
     align-items: start;
 }
 .lead-text {
-    font-size: 1.3rem;
+    font-size: 1.2rem;
     color: var(--primary);
     font-style: italic;
     line-height: 1.6;
-    margin-bottom: 25px;
+    margin-bottom: 22px;
     border-left: 4px solid var(--accent);
     padding-left: 20px;
 }
 .about-bio p {
     color: var(--text-main);
-    margin-bottom: 20px;
+    margin-bottom: 18px;
+}
+
+.credentials-box,
+.academic-box {
+    margin-top: 28px;
+    padding: 24px;
+    border-radius: 16px;
+    background-color: var(--bg-clean);
+    border: 1px solid rgba(26, 54, 93, 0.06);
+}
+
+.credentials-box h3,
+.academic-box h3 {
+    font-size: 1.15rem;
+    margin-bottom: 14px;
+    color: var(--primary);
+}
+
+.academic-intro {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    margin-bottom: 14px !important;
+}
+
+.credentials-list,
+.academic-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 0.94rem;
+    color: var(--text-main);
+}
+
+.credentials-list li,
+.academic-list li {
+    position: relative;
+    padding-left: 18px;
+}
+
+.credentials-list li::before,
+.academic-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 9px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: var(--secondary);
 }
 
 /* Línea de tiempo elegante */
@@ -729,6 +786,7 @@ a {
     display: flex;
     align-items: center;
     justify-content: center;
+    flex-shrink: 0;
 }
 .link-card-icon svg {
     width: 20px;
@@ -741,10 +799,12 @@ a {
     color: var(--text-light);
 }
 .link-card-text strong {
-    font-size: 1rem;
+    font-size: 0.95rem;
+    word-break: break-word;
 }
-/* Detalle visual sutil para diferenciar llamadas y WA */
+/* Detalle visual sutil para diferenciar WA y Correo */
 .src-wa .link-card-icon { background-color: #25D366; }
+.src-mail .link-card-icon { background-color: var(--accent); }
 
 .sidebar-info-footer {
     border-top: 1px solid rgba(255, 255, 255, 0.1);
@@ -867,7 +927,10 @@ a {
     .nav-link { font-size: 1.2rem; }
     
     .hero-title { font-size: 2.4rem; }
+    /* En móvil: se mantiene exactamente como estaba configurado */
+    .hero-image-wrapper { max-width: 290px; }
     .image-frame { width: 290px; height: 370px; }
+    .image-frame .hero-img { width: 100%; height: 100%; object-fit: cover; }
     .floating-badge { left: -15px; padding: 12px 18px; }
     .badge-years { font-size: 1.8rem; }
     
@@ -875,6 +938,7 @@ a {
     .appointment-form-container { padding: 25px; }
     .footer-container { flex-direction: column; text-align: center; }
 }
+
 /* ==========================================================================
    AJUSTE DE PORTADA: ELIMINAR ESPACIO VACÍO INFERIOR
    ========================================================================== */
@@ -891,4 +955,3 @@ a {
         padding-bottom: 40px !important; /* Deja el espacio justo para respirar */
     }
 }
-
